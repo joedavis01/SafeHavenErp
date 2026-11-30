@@ -1,0 +1,14 @@
+<Project>
+  <!-- Shared settings for every project in the solution. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Company>Durablast</Company>
+    <Product>Durablast ERP</Product>
+    <Copyright>Durablast</Copyright>
+    <!-- Bump major/minor per phase. ClickOnce has its own ApplicationVersion in the publish profile. -->
+    <Version>0.1.0</Version>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+</Project>

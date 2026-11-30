@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+[Pp]ublish/
+*.user
+*.suo
+.vs/
+TestResults/
+
+# Never commit credentials or per-workstation overrides
+appsettings.workstation.json
+appsettings.*.local.json
+*.pfx
+*.snk
+
+# Reference-only scaffold of the live DB (see tools\Scaffold-Reference.ps1)
+scaffold-reference/
+
+# Packaged copies of the solution
+*.zip
+
+# Schema snapshot exports (regenerate any time with database\checks\SchemaSnapshot.sql)
+database/checks/output/

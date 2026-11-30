@@ -1,0 +1,38 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Durablast.Erp.Wpf.Controls">
+
+    <!-- Scan feedback colours (paired with sounds; never colour alone) -->
+    <SolidColorBrush x:Key="ScanGoodBrush" Color="#C6EFC1" />
+    <SolidColorBrush x:Key="ScanWarningBrush" Color="#FFE59A" />
+    <SolidColorBrush x:Key="ScanErrorBrush" Color="#F6B0B0" />
+
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#F6F6F4" />
+    <SolidColorBrush x:Key="PanelBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="DividerBrush" Color="#DADAD6" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#666666" />
+
+    <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+
+    <Style x:Key="ScanBarBorder" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource PanelBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="Padding" Value="12,10" />
+    </Style>
+
+    <!-- Large, glove-friendly scan box -->
+    <Style TargetType="controls:ScanBox" BasedOn="{StaticResource {x:Type TextBox}}">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="Padding" Value="6,4" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="MinHeight" Value="44" />
+    </Style>
+
+    <!-- Menu items for areas built in later phases: visible so users can see what's coming, but disabled. -->
+    <Style x:Key="LaterPhaseMenuItem" TargetType="MenuItem">
+        <Setter Property="IsEnabled" Value="False" />
+        <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+    </Style>
+
+</ResourceDictionary>

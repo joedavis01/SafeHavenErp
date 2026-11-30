@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Entities, enums, value objects and constants. No EF, no WPF references. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>Durablast.Erp.Domain</RootNamespace>
+  </PropertyGroup>
+
+</Project>

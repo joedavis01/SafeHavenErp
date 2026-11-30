@@ -1,0 +1,69 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.0.0
+MinimumVisualStudioVersion = 17.0.0.0
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{A6145DAF-4386-4FC5-B9D6-B3EC38EF9680}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{B0B5BE3F-A77D-4EA3-A01A-8C7F6C349BD0}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{43F9ED60-5CDC-428F-8B50-5CD37D5C6E1E}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+		CLAUDE.md = CLAUDE.md
+		Directory.Build.props = Directory.Build.props
+		Directory.Packages.props = Directory.Packages.props
+		README.md = README.md
+	EndProjectSection
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Durablast.Erp.Domain", "src\Durablast.Erp.Domain\Durablast.Erp.Domain.csproj", "{09B76955-D2B2-40FC-913B-FA16BFDD9CFD}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Durablast.Erp.Data", "src\Durablast.Erp.Data\Durablast.Erp.Data.csproj", "{46E88CC5-D3BD-4150-BCB3-C21FF4D193DE}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Durablast.Erp.Services", "src\Durablast.Erp.Services\Durablast.Erp.Services.csproj", "{6D8AD088-0594-45EC-8AAB-BCE167706382}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Durablast.Erp.Wpf", "src\Durablast.Erp.Wpf\Durablast.Erp.Wpf.csproj", "{3C11DAA5-72BE-444D-AA41-13D44CB3560C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Durablast.Erp.Tests", "tests\Durablast.Erp.Tests\Durablast.Erp.Tests.csproj", "{375B6080-A2B2-4365-B53D-FC6AA6D32719}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{09B76955-D2B2-40FC-913B-FA16BFDD9CFD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{09B76955-D2B2-40FC-913B-FA16BFDD9CFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{09B76955-D2B2-40FC-913B-FA16BFDD9CFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{09B76955-D2B2-40FC-913B-FA16BFDD9CFD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{46E88CC5-D3BD-4150-BCB3-C21FF4D193DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46E88CC5-D3BD-4150-BCB3-C21FF4D193DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46E88CC5-D3BD-4150-BCB3-C21FF4D193DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46E88CC5-D3BD-4150-BCB3-C21FF4D193DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6D8AD088-0594-45EC-8AAB-BCE167706382}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D8AD088-0594-45EC-8AAB-BCE167706382}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6D8AD088-0594-45EC-8AAB-BCE167706382}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6D8AD088-0594-45EC-8AAB-BCE167706382}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C11DAA5-72BE-444D-AA41-13D44CB3560C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C11DAA5-72BE-444D-AA41-13D44CB3560C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C11DAA5-72BE-444D-AA41-13D44CB3560C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C11DAA5-72BE-444D-AA41-13D44CB3560C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{375B6080-A2B2-4365-B53D-FC6AA6D32719}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{375B6080-A2B2-4365-B53D-FC6AA6D32719}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{375B6080-A2B2-4365-B53D-FC6AA6D32719}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{375B6080-A2B2-4365-B53D-FC6AA6D32719}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{09B76955-D2B2-40FC-913B-FA16BFDD9CFD} = {A6145DAF-4386-4FC5-B9D6-B3EC38EF9680}
+		{46E88CC5-D3BD-4150-BCB3-C21FF4D193DE} = {A6145DAF-4386-4FC5-B9D6-B3EC38EF9680}
+		{6D8AD088-0594-45EC-8AAB-BCE167706382} = {A6145DAF-4386-4FC5-B9D6-B3EC38EF9680}
+		{3C11DAA5-72BE-444D-AA41-13D44CB3560C} = {A6145DAF-4386-4FC5-B9D6-B3EC38EF9680}
+		{375B6080-A2B2-4365-B53D-FC6AA6D32719} = {B0B5BE3F-A77D-4EA3-A01A-8C7F6C349BD0}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7E1D2C44-9B0A-4F6B-8D3E-2A5C9F1B7E60}
+	EndGlobalSection
+EndGlobal

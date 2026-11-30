@@ -1,0 +1,19 @@
+# Normalise line endings in the repo; Git converts to CRLF on Windows checkouts.
+* text=auto
+
+*.cs      text diff=csharp
+*.xaml    text
+*.csproj  text
+*.props   text
+*.sln     text eol=crlf
+*.ps1     text eol=crlf
+*.sql     text
+*.md      text
+*.json    text
+
+# Binary
+*.wav     binary
+*.png     binary
+*.ico     binary
+*.pfx     binary
+*.cer     binary

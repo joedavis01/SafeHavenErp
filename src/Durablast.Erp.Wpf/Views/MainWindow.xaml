@@ -1,0 +1,133 @@
+<Window x:Class="Durablast.Erp.Wpf.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="clr-namespace:Durablast.Erp.Wpf.Controls"
+        xmlns:vm="clr-namespace:Durablast.Erp.Wpf.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:MainViewModel, IsDesignTimeCreatable=False}"
+        Title="Durablast ERP — Item Scan &amp; Lookup"
+        Width="1280" Height="760" MinWidth="900" MinHeight="560"
+        WindowStartupLocation="CenterScreen">
+
+    <!-- Phase 0 shell of the home window. Phase 1 fills the main area with the item grid and detail panel. -->
+
+    <Window.InputBindings>
+        <KeyBinding Key="F5" Command="{Binding RefreshStatusCommand}" />
+        <KeyBinding Key="T" Modifiers="Ctrl+Shift" Command="{Binding PrintTestLabelCommand}" />
+    </Window.InputBindings>
+
+    <DockPanel>
+        <!-- 1. Menu bar (plan §5). Later-phase areas are shown disabled. -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="_Settings…" Style="{StaticResource LaterPhaseMenuItem}" ToolTip="Arrives in Phase 1" />
+                <MenuItem Header="_QB Import…" Style="{StaticResource LaterPhaseMenuItem}" ToolTip="Arrives in Phase 6" />
+                <Separator />
+                <MenuItem Header="E_xit" InputGestureText="Alt+F4" Command="{Binding ExitCommand}" />
+            </MenuItem>
+            <MenuItem Header="_Inventory">
+                <MenuItem Header="_Warehouse Locations" Style="{StaticResource LaterPhaseMenuItem}" ToolTip="Arrives in Phase 2" />
+                <MenuItem Header="_Bin Count" Style="{StaticResource LaterPhaseMenuItem}" ToolTip="Arrives in Phase 2" />
+                <MenuItem Header="Item _Location Report" Style="{StaticResource LaterPhaseMenuItem}" ToolTip="Arrives in Phase 2" />
+            </MenuItem>
+            <MenuItem Header="_Projects">
+                <MenuItem Header="_Project Manager / BOM" Style="{StaticResource LaterPhaseMenuItem}" ToolTip="Arrives in Phase 3" />
+            </MenuItem>
+            <MenuItem Header="P_urchasing">
+                <MenuItem Header="_Orders" Style="{StaticResource LaterPhaseMenuItem}" ToolTip="Arrives in Phase 4" />
+                <MenuItem Header="_Receiving" Style="{StaticResource LaterPhaseMenuItem}" ToolTip="Arrives in Phase 4" />
+                <MenuItem Header="Print Order _Sheet" Style="{StaticResource LaterPhaseMenuItem}" ToolTip="Arrives in Phase 4" />
+            </MenuItem>
+            <MenuItem Header="_Documents">
+                <MenuItem Header="_Purchase Orders" Style="{StaticResource LaterPhaseMenuItem}" ToolTip="Arrives in Phase 5" />
+                <MenuItem Header="_Mechanical Drawings" Style="{StaticResource LaterPhaseMenuItem}" ToolTip="Arrives in Phase 5" />
+            </MenuItem>
+            <MenuItem Header="_Labels">
+                <MenuItem Header="Label _Editor" Style="{StaticResource LaterPhaseMenuItem}" ToolTip="Arrives in Phase 1" />
+                <MenuItem Header="Print _Text Label…" Style="{StaticResource LaterPhaseMenuItem}" ToolTip="Arrives in Phase 1" />
+                <Separator />
+                <MenuItem Header="Print t_est label" InputGestureText="Ctrl+Shift+T" Command="{Binding PrintTestLabelCommand}" />
+            </MenuItem>
+            <MenuItem Header="_Reports">
+                <MenuItem Header="_Reports…" Style="{StaticResource LaterPhaseMenuItem}" ToolTip="Each report arrives with its area" />
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem Header="Test scan _sounds" Command="{Binding TestSoundsCommand}" />
+                <MenuItem Header="Print _test label" InputGestureText="Ctrl+Shift+T" Command="{Binding PrintTestLabelCommand}" />
+                <MenuItem Header="_Refresh status" InputGestureText="F5" Command="{Binding RefreshStatusCommand}" />
+                <Separator />
+                <MenuItem Header="_About Durablast ERP" Command="{Binding AboutCommand}" />
+            </MenuItem>
+        </Menu>
+
+        <!-- 5. Status bar: DB/server · version · printer · last action · maintenance banner -->
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBar.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <DockPanel LastChildFill="True" />
+                </ItemsPanelTemplate>
+            </StatusBar.ItemsPanel>
+            <StatusBarItem DockPanel.Dock="Left">
+                <TextBlock Text="{Binding ConnectionText}" />
+            </StatusBarItem>
+            <Separator DockPanel.Dock="Left" />
+            <StatusBarItem DockPanel.Dock="Left">
+                <TextBlock Text="{Binding VersionText}" />
+            </StatusBarItem>
+            <Separator DockPanel.Dock="Left" />
+            <StatusBarItem DockPanel.Dock="Left">
+                <TextBlock Text="{Binding PrinterText}" />
+            </StatusBarItem>
+            <Separator DockPanel.Dock="Left" />
+            <StatusBarItem DockPanel.Dock="Right"
+                           Background="{StaticResource ScanWarningBrush}"
+                           Visibility="{Binding IsMaintenanceMode, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="MAINTENANCE MODE" FontWeight="Bold" />
+            </StatusBarItem>
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusMessage}" TextTrimming="CharacterEllipsis" />
+            </StatusBarItem>
+        </StatusBar>
+
+        <!-- 2. Scan bar -->
+        <Border DockPanel.Dock="Top" Style="{StaticResource ScanBarBorder}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="520" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Scan / search" FontSize="16" VerticalAlignment="Center" Margin="0,0,12,0" />
+                <controls:ScanBox x:Name="ScanInput"
+                                  Grid.Column="1"
+                                  AutomationProperties.Name="Scan or search"
+                                  Text="{Binding ScanText, UpdateSourceTrigger=PropertyChanged}"
+                                  SubmitCommand="{Binding SubmitScanCommand}"
+                                  FeedbackSignal="{Binding FeedbackSignal}" />
+                <TextBlock Grid.Column="2"
+                           Text="{Binding LastScanDescription}"
+                           FontSize="16"
+                           Margin="16,0,0,0"
+                           VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis" />
+            </Grid>
+        </Border>
+
+        <!-- 3/4. Item grid + detail panel arrive in Phase 1. Empty areas say what to do next. -->
+        <Grid Background="{StaticResource SurfaceBrush}">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="600">
+                <TextBlock Text="The item grid arrives in Phase 1"
+                           FontSize="22"
+                           Foreground="{StaticResource MutedTextBrush}"
+                           HorizontalAlignment="Center" />
+                <TextBlock Margin="0,10,0,0"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           Foreground="{StaticResource MutedTextBrush}"
+                           Text="Scan any barcode to check this workstation's scanner, prefix/suffix and sounds. Press Ctrl+Shift+T to print a test label. F5 rechecks the database." />
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>
