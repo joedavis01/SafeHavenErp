@@ -57,6 +57,7 @@
                 <MenuItem Header="Test scan _sounds" Command="{Binding TestSoundsCommand}" />
                 <MenuItem Header="Print _test label" InputGestureText="Ctrl+Shift+T" Command="{Binding PrintTestLabelCommand}" />
                 <MenuItem Header="_Refresh status" InputGestureText="F5" Command="{Binding RefreshStatusCommand}" />
+                <MenuItem Header="Write test _error to log" Command="{Binding WriteTestErrorCommand}" />
                 <Separator />
                 <MenuItem Header="_About Durablast ERP" Command="{Binding AboutCommand}" />
             </MenuItem>

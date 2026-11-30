@@ -19,17 +19,18 @@ Status legend: ✅ built in the solution · 🔲 to do on your network (needs th
 | 10 | Schema reconciliation, Baseline, mark applied | ◐ step C done; step D (Baseline + snapshot comparison) next |
 | 11 | Test label prints on a real Zebra | 🔲 step E |
 | 12 | Install + auto-update on a test workstation | 🔲 step F |
-| 13 | tblErrorLog Serilog sink | 🔲 columns now confirmed; sink to be written |
+| 13 | tblErrorLog Serilog sink | ✅ written 2026-11-30 (background, never blocks; switch `ErrorLog:WriteToDatabase`); verify on site in step E |
+| 14 | Code on GitHub (`joedavis01/SafeHavenErp`) | ✅ pushed 2026-11-30 |
 
 ---
 
 ## A. Open and build
 
 1. Install the **.NET 10 SDK** (comes with VS 2026's ".NET desktop development" workload) and **SQL Server Express LocalDB** (VS installer → Individual components).
-2. Extract the zip into `C:\Claude\ERP_WPF` and open `Durablast.Erp.sln`.
+2. Clone the repo: `git clone https://github.com/joedavis01/SafeHavenErp.git C:\Claude\ERP_WPF`, then open `Durablast.Erp.sln`.
 3. Build → Rebuild Solution. NuGet restores the packages in `Directory.Packages.props`. If VS offers newer 10.0.x patch versions, update them there (one place for all projects).
 4. Test → Run All Tests. Everything should pass (scan engine, parser, normalizer, printer resolver, ZPL templates, settings parsing).
-5. `git init`, then commit: "Phase 0: solution skeleton".
+5. Commit and push anything you change (`git pull` first when you switch computers).
 
 ## B. Workstation settings (dev PC first)
 
@@ -91,6 +92,7 @@ dotnet ef database update --project src\Durablast.Erp.Data --startup-project src
 - [ ] Unmap the printer → Ctrl+Shift+T says which logical printer isn't set up; nothing prints elsewhere silently.
 - [ ] F2 / Esc return to the scan box from the menu; F5 rechecks the database.
 - [ ] Unplug the network (or use a wrong server name) → startup shows one plain sentence and the log has the details (`%LocalAppData%\DurablastERP\logs`).
+- [ ] Help → **Write test error to log** → the status bar confirms, the log file has the error, and a few seconds later `SELECT TOP 5 * FROM tblErrorLog ORDER BY ErrorLogId DESC` shows a row with ModuleName `Durablast.Erp.Wpf.ViewModels.MainViewModel` and your computer name.
 - [ ] Set `MaintenanceMode` to True in tblAppSettings on the test copy → the app refuses to start. (If it starts anyway, the tblAppSettings column names in `AppSettingConfiguration` are still wrong; check the log.)
 
 ## F. ClickOnce to the share
@@ -105,7 +107,6 @@ dotnet ef database update --project src\Durablast.Erp.Data --startup-project src
 
 ## Deferred out of Phase 0 (on purpose)
 
-- **tblErrorLog sink**: written once step C confirms the columns, so a wrong guess can't break logging.
 - **Window size/position memory**: comes with `UserPreferences` in Phase 1, alongside the other remembered choices.
 - **Maintenance-mode kick-out timer** (Access closes open sessions): Phase 1. Phase 0 blocks new starts only.
 - **Repositories / unit of work**: added with the first real feature (Phase 1 item lookup), so they're shaped by real queries.

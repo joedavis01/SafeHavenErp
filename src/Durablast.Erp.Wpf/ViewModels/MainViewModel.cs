@@ -201,6 +201,21 @@ public sealed partial class MainViewModel : ObservableObject
         ScanFocusRequested?.Invoke(this, EventArgs.Empty);
     }
 
+    /// <summary>
+    /// Diagnostic: logs one Error so the log file and tblErrorLog can be checked on a workstation.
+    /// The database write happens in the background a moment later.
+    /// </summary>
+    [RelayCommand]
+    private void WriteTestError()
+    {
+        _logger.LogError(
+            new InvalidOperationException("Test error requested from Help → Write test error."),
+            "Test error written from Help menu on {Workstation}", _appInfo.Workstation);
+        StatusMessage = "A test error was written to the log file and tblErrorLog.";
+        Signal(ScanFeedback.Warning);
+        ScanFocusRequested?.Invoke(this, EventArgs.Empty);
+    }
+
     [RelayCommand]
     private void About()
     {

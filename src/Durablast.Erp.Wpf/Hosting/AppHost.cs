@@ -6,6 +6,7 @@ using Durablast.Erp.Services.Scanning;
 using Durablast.Erp.Services.Settings;
 using Durablast.Erp.Services.Sounds;
 using Durablast.Erp.Wpf.Infrastructure;
+using Durablast.Erp.Wpf.Infrastructure.Logging;
 using Durablast.Erp.Wpf.ViewModels;
 using Durablast.Erp.Wpf.Views;
 using Microsoft.EntityFrameworkCore;
@@ -13,6 +14,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Serilog;
+using Serilog.Events;
 
 namespace Durablast.Erp.Wpf.Hosting;
 
@@ -20,6 +22,9 @@ namespace Durablast.Erp.Wpf.Hosting;
 internal static class AppHost
 {
     public const string ConnectionStringName = "Erp";
+
+    /// <summary>appsettings switch for the tblErrorLog sink (on by default).</summary>
+    public const string ErrorLogToDatabaseSetting = "ErrorLog:WriteToDatabase";
 
     public static IHost Build(string[] args)
     {
@@ -48,17 +53,31 @@ internal static class AppHost
 
     private static void ConfigureLogging(HostApplicationBuilder builder)
     {
-        builder.Services.AddSerilog((_, logger) => logger
-            .ReadFrom.Configuration(builder.Configuration)
-            .Enrich.FromLogContext()
-            .Enrich.WithProperty("Workstation", Environment.MachineName)
-            .Enrich.WithProperty("WindowsUser", Environment.UserName)
-            .WriteTo.File(
-                Path.Combine(WorkstationPaths.LogFolder, "erp-.log"),
-                rollingInterval: RollingInterval.Day,
-                retainedFileCountLimit: 30,
-                outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff} [{Level:u3}] {Workstation} {WindowsUser} {SourceContext}: {Message:lj}{NewLine}{Exception}"));
-        // tblErrorLog sink: added once ErrorLogEntryConfiguration is verified against the scaffold (Phase 0 checklist).
+        var writeErrorsToDatabase = builder.Configuration.GetValue(ErrorLogToDatabaseSetting, true);
+
+        builder.Services.AddSerilog((services, logger) =>
+        {
+            logger
+                .ReadFrom.Configuration(builder.Configuration)
+                .Enrich.FromLogContext()
+                .Enrich.WithProperty("Workstation", Environment.MachineName)
+                .Enrich.WithProperty("WindowsUser", Environment.UserName)
+                .WriteTo.File(
+                    Path.Combine(WorkstationPaths.LogFolder, "erp-.log"),
+                    rollingInterval: RollingInterval.Day,
+                    retainedFileCountLimit: 30,
+                    outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff} [{Level:u3}] {Workstation} {WindowsUser} {SourceContext}: {Message:lj}{NewLine}{Exception}");
+
+            // Errors also go to tblErrorLog, next to the Access front end's entries (CLAUDE.md §3 Logging).
+            if (writeErrorsToDatabase)
+            {
+                logger.WriteTo.Sink(
+                    new ErrorLogDatabaseSink(
+                        services.GetRequiredService<IDbContextFactory<ErpDbContext>>(),
+                        services.GetRequiredService<IAppInfo>().Version),
+                    LogEventLevel.Error);
+            }
+        });
     }
 
     private static void ConfigureServices(IServiceCollection services, IConfiguration configuration, string connectionString)
